@@ -1,0 +1,98 @@
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.label {
+  font-size: 14px;
+  color: #333;
+}
+
+.stepper {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  margin-right: -6px;
+  border-radius: 4px;
+  cursor: ns-resize;
+  user-select: none;
+  transition: background 0.15s ease;
+}
+
+.stepper:hover {
+  background: #ebebeb;
+}
+
+.stepper button {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #333;
+  cursor: pointer;
+}
+
+.stepper button:disabled {
+  color: #ccc;
+  cursor: default;
+}
+
+.window {
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.track strong {
+  min-width: 38px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.side {
+  min-width: 26px;
+  text-align: center;
+  font-size: 13px;
+  color: #aaa;
+}
+
+.slideNext {
+  animation: slideFromRight 0.16s ease-out;
+}
+
+.slidePrev {
+  animation: slideFromLeft 0.16s ease-out;
+}
+
+@keyframes slideFromRight {
+  from {
+    transform: translateX(32px);
+    opacity: 0.4;
+  }
+}
+
+@keyframes slideFromLeft {
+  from {
+    transform: translateX(-32px);
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slideNext,
+  .slidePrev {
+    animation: none;
+  }
+}
