@@ -64,14 +64,29 @@ export default function Course() {
     }));
   };
 
+  const goToCourseList = (query = "") => {
+    const params = new URLSearchParams();
+    if (query) params.set("q", query);
+    Object.entries(filters).forEach(([name, value]) => {
+      if (value) params.set(name, value);
+    });
+    const search = params.toString();
+    navigate(`/course/list${search ? `?${search}` : ""}`);
+  };
+
   const handleSearch = (event) => {
     event.preventDefault();
-    setSearchKeyword(keyword.trim());
+    const query = keyword.trim();
+    setSearchKeyword(query);
+    // 빈 검색은 필터 없이 전체 목록으로 이동
+    if (query) goToCourseList(query);
+    else navigate("/course/list");
   };
 
   const handleServiceClick = (service) => {
     if (service !== "course") return;
     setActiveService(service);
+    goToCourseList(keyword.trim());
   };
 
   // API 연동 전 임시 검색 데이터

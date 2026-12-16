@@ -11,6 +11,7 @@ import ProfessorDetail from "../pages/professor/ProfessorDetail";
 import AdminRoutes from "../pages/admin/AdminRoutes";
 import ScrollManager from "../components/common/ScrollManager";
 import Course from "../pages/course/Course";
+import CourseList from "../pages/course/CourseList";
 
 function Layout() {
   return (
@@ -34,6 +35,7 @@ const router = createBrowserRouter([
       { path: "/professor/:id", element: <ProfessorDetail /> },
       { path: "/admin/*", element: <AdminRoutes /> },
       { path: "/course", element: <Course /> },
+      { path: "/course/list", element: <CourseList /> },
       { path: "/verification/resubmit", element: <VerificationResubmit /> },
     ],
   },

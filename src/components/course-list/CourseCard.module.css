@@ -1,0 +1,77 @@
+.card {
+  display: block;
+  width: 100%;
+  padding: 22px 24px 20px;
+  border: 1px solid #ccc;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.card:focus-visible {
+  outline: 2px solid #3b7ddd;
+  outline-offset: 2px;
+}
+
+/* 테두리가 1px 두꺼워진 만큼 안쪽 여백을 줄여 크기 유지 */
+.selected {
+  border: 2px solid #3b7ddd;
+  padding: 21px 23px 19px;
+}
+
+.name {
+  margin: 0 0 18px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-size: 13px;
+  color: #444;
+}
+
+.professor {
+  min-width: 56px;
+}
+
+.rating {
+  margin-left: auto;
+}
+
+@media (max-width: 520px) {
+  .card {
+    padding: 16px 16px 14px;
+  }
+
+  .selected {
+    padding: 15px 15px 13px;
+  }
+
+  .name {
+    margin-bottom: 12px;
+    font-size: 16px;
+  }
+
+  .meta {
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: 12px;
+  }
+
+  .professor {
+    min-width: 0;
+  }
+}

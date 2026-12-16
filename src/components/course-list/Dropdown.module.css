@@ -1,0 +1,126 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.label {
+  font-size: 14px;
+  color: #333;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.box {
+  position: relative;
+}
+
+.button {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #444;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: 1px solid #777;
+}
+
+.buttonOpen {
+  border-color: #bbb;
+}
+
+.list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid #ddd;
+  border-top: 0;
+  background: #fff;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.scrollable {
+  max-height: 240px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.option {
+  height: 38px;
+  padding: 0 14px;
+  border-top: 1px solid #ddd;
+  line-height: 38px;
+  font-size: 13px;
+  color: #333;
+  cursor: pointer;
+}
+
+.optionSelected {
+  background: #d9d9d9;
+}
+
+.optionActive {
+  background: #666;
+  color: #fff;
+}
+
+.sort {
+  width: 120px;
+}
+
+.sort .button {
+  height: 44px;
+  border-color: #ccc;
+  text-align: center;
+}
+
+.sort .list {
+  border-color: #ccc;
+}
+
+.sort .option {
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .field {
+    gap: 8px;
+  }
+
+  .button {
+    height: 42px;
+  }
+}
+
+@media (max-width: 520px) {
+  .sort {
+    width: 100px;
+  }
+
+  .sort .button {
+    height: 38px;
+    font-size: 13px;
+  }
+}
